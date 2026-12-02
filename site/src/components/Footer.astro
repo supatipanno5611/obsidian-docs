@@ -1,0 +1,17 @@
+---
+export interface FooterLink {
+  href: string;
+  label: string;
+}
+interface Props {
+  brand: string;
+  links: FooterLink[];
+}
+const { brand, links } = Astro.props;
+---
+<footer>
+  <div class="wrap">
+    <span>{brand}</span>
+    <span>{links.map((link, i) => <>{i > 0 && " · "}<a href={link.href}>{link.label}</a></>)}</span>
+  </div>
+</footer>

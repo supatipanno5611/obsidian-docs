@@ -1,0 +1,19 @@
+---
+import Md from "./Md.astro";
+
+interface Props {
+  num: number;
+  title: string;
+  text: string;
+  button?: { label: string; url: string };
+}
+const { num, title, text, button } = Astro.props;
+---
+<li class="step">
+  <span class="num">{num}</span>
+  <div>
+    <h3>{title}</h3>
+    <p><Md text={text} /></p>
+    {button && <div class="actions"><a class="btn sm primary" href={button.url} target="_blank" rel="noopener">{button.label}</a></div>}
+  </div>
+</li>

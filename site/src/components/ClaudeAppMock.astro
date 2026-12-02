@@ -1,0 +1,67 @@
+---
+// Claude 데스크톱 앱 화면 모형(Code 탭 → 새 환경). 글자는 실제 앱 화면을 흉내 낸 것이다.
+// 단계별로 바뀌는 부분은 src/scripts/walk-claude-code.ts 가 채운다.
+---
+<div class="app" id="app" data-step="0" aria-hidden="true">
+  <div class="app-bar">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h16"/></svg>
+    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    <div class="toggle">
+      <span class="t-chat"><svg viewBox="0 0 24 24"><path d="M5 18l-1 3 4-2h9a3 3 0 003-3V8a3 3 0 00-3-3H7a3 3 0 00-3 3v7"/></svg></span>
+      <span class="t-code" data-hot="0"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg></span>
+    </div>
+    <span class="title code-title"></span>
+    <div class="right">
+      <svg viewBox="0 0 24 24"><path d="M5 7l5 5-5 5M12 17h7"/></svg>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+    </div>
+  </div>
+
+  <div class="app-side">
+    <div class="it first"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>새로 만들기</div>
+    <div class="it"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>검색</div>
+    <div class="it"><svg viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01"/></svg>더 보기</div>
+    <div class="acct"><i></i>내 계정 · Pro</div>
+  </div>
+
+  <div class="app-main">
+    <div class="chat-home">
+      <h4>무엇을 도와드릴까요?</h4>
+      <div class="box">메시지를 입력하세요</div>
+    </div>
+
+    <div class="code-home">
+      <div class="center">
+        <div class="envcard">
+          <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>환경 검색</div>
+          <div class="empty">아직 만든 환경이 없어요</div>
+          <div class="foot" data-hot="1">환경 선택 <svg viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 9l6 6 6-6"/></svg></div>
+          <div class="envmenu">
+            <div class="it" data-hot="2"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>새 환경</div>
+          </div>
+        </div>
+      </div>
+      <div class="input" data-hot="6"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>작업을 설명하거나 질문하세요</div>
+      <div class="meta">
+        <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/></svg>
+        <span class="hide-6">환경 선택</span><span class="show-6">옵시디언 12월</span>
+        <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+
+    <div class="dim">
+      <div class="dialog">
+        <div class="hd">새 환경 <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+        <div class="tabs"><span class="on">로컬</span><span>클라우드</span><span>SSH</span><span>Remote Control</span></div>
+        <label>이름</label>
+        <div class="field" id="f-name" data-hot="3"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/></svg><span id="f-name-t">내 앱</span></div>
+        <div class="row"><label>폴더 (선택 사항)</label><span class="add" data-hot="4">+ 추가</span></div>
+        <div class="folder" id="f-folder">세션을 시작할 폴더를 선택하세요.</div>
+        <div class="btns"><span>취소</span><span class="go" id="f-go" data-hot="5">환경 만들기</span></div>
+      </div>
+    </div>
+  </div>
+</div>

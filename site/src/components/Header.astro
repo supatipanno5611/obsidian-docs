@@ -1,0 +1,26 @@
+---
+export interface NavItem {
+  href: string;
+  label: string;
+  class?: string;
+  current?: boolean;
+}
+interface Props {
+  brand: string;
+  brandHref: string;
+  navLabel: string;
+  items: NavItem[];
+  id?: string;
+}
+const { brand, brandHref, navLabel, items, id } = Astro.props;
+---
+<header class="top" id={id}>
+  <div class="wrap">
+    <a class="brand" href={brandHref}>{brand}</a>
+    <nav class="nav" aria-label={navLabel}>
+      {items.map((item) => (
+        <a class={item.class} href={item.href} aria-current={item.current ? "page" : undefined}>{item.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>

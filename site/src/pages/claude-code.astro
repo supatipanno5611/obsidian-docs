@@ -1,0 +1,34 @@
+---
+import Guide from "../layouts/Guide.astro";
+import GuideStep from "../components/GuideStep.astro";
+import Walk from "../components/Walk.astro";
+import ClaudeAppMock from "../components/ClaudeAppMock.astro";
+import Md from "../components/Md.astro";
+import raw from "../copy/claude-code.yaml?raw";
+import { loadCopy } from "../lib/copy";
+import type { ClaudeCodeCopy } from "../lib/types";
+
+const c = loadCopy<ClaudeCodeCopy>(raw);
+---
+<Guide title={c.meta.title} description={c.meta.description} current="claude-code">
+  <a class="back" href="index.html#setup">{c.back_link}</a>
+  <h1>{c.title}</h1>
+  <p class="lead"><Md text={c.lead} /></p>
+
+  <div class="note"><Md text={c.plan_note} /></div>
+
+  <ol class="steps">
+    <GuideStep num={1} title={c.step1.title} text={c.step1.text} button={{ label: c.step1.button, url: c.step1.url }} />
+    <GuideStep num={2} title={c.step2.title} text={c.step2.text} />
+  </ol>
+
+  <Walk steps={c.walk}><ClaudeAppMock /></Walk>
+
+  <div class="note"><Md text={c.note} /></div>
+
+  <p class="muted small" style="margin-top:28px"><Md text={c.terminal_note} /></p>
+</Guide>
+
+<script>
+  import "../scripts/walk-claude-code";
+</script>

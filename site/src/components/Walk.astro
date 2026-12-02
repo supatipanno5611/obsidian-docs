@@ -1,0 +1,22 @@
+---
+// 설치 안내 페이지의 "눌러 보며 따라가는" 화면 모형 틀. 모형 자체는 slot으로 받는다.
+import { md } from "../lib/copy";
+import { site } from "../lib/site";
+
+interface Props {
+  steps: string[];
+}
+const c = site.walk_controls;
+const data = JSON.stringify({ steps: Astro.props.steps.map(md), controls: c });
+---
+<figure class="walk" id="walk" data-walk={data}>
+  <figcaption class="walk-cap" aria-live="polite"><span class="n" id="walk-n">1</span><p id="walk-text"></p></figcaption>
+  <div class="walk-view" id="walk-view">
+    <slot />
+  </div>
+  <div class="walk-ctrl">
+    <button class="btn sm" id="walk-prev">{c.prev}</button>
+    <div class="walk-dots" id="walk-dots"></div>
+    <button class="btn sm" id="walk-next">{c.next}</button>
+  </div>
+</figure>

@@ -1,0 +1,33 @@
+---
+import Guide from "../layouts/Guide.astro";
+import GuideStep from "../components/GuideStep.astro";
+import Walk from "../components/Walk.astro";
+import ObsidianMock from "../components/ObsidianMock.astro";
+import Md from "../components/Md.astro";
+import raw from "../copy/obsidian.yaml?raw";
+import { loadCopy } from "../lib/copy";
+import type { ObsidianCopy } from "../lib/types";
+
+const c = loadCopy<ObsidianCopy>(raw);
+---
+<Guide title={c.meta.title} description={c.meta.description} current="obsidian">
+  <a class="back" href="index.html#setup">{c.back_link}</a>
+  <h1>{c.title}</h1>
+  <p class="lead"><Md text={c.lead} /></p>
+
+  <ol class="steps">
+    <GuideStep num={1} title={c.step1.title} text={c.step1.text} button={{ label: c.step1.button, url: c.step1.url }} />
+    <GuideStep num={2} title={c.step2.title} text={c.step2.text} />
+  </ol>
+
+  <Walk steps={c.walk}><ObsidianMock /></Walk>
+
+  <h2>{c.next_month.title}</h2>
+  <p class="muted"><Md text={c.next_month.text} /></p>
+
+  <div class="note"><Md text={c.note} /></div>
+</Guide>
+
+<script>
+  import "../scripts/walk-obsidian";
+</script>

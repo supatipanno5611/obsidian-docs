@@ -1,0 +1,214 @@
+---
+import Base from "../layouts/Base.astro";
+import Md from "../components/Md.astro";
+import raw from "../copy/index.yaml?raw";
+import { loadCopy } from "../lib/copy";
+import type { HeroScript, IndexCopy, TimelineData } from "../lib/types";
+
+const c = loadCopy<IndexCopy>(raw);
+const { hero, problem, setup, monthly, claude_md, faq } = c;
+const stage = hero.stage;
+const heroScript: HeroScript = {
+  thinking: stage.thinking,
+  vault: stage.vault,
+  archived: stage.archived,
+  first_month: stage.first_month,
+  second_month: stage.second_month,
+  nodes: stage.nodes,
+};
+const timeline: TimelineData = { months: monthly.timeline.months, topics: monthly.timeline.topics };
+---
+<Base
+  title={c.meta.title}
+  description={c.meta.description}
+  ogTitle={c.meta.og_title}
+  ogDescription={c.meta.og_description}
+  header={{
+    id: "top",
+    brandHref: "#",
+    navLabel: c.nav.label,
+    items: [
+      { href: "#problem", label: c.nav.problem, class: "opt" },
+      { href: "#setup", label: c.nav.setup },
+      { href: "#monthly", label: c.nav.monthly },
+      { href: "#claude-md", label: c.nav.claude_md },
+    ],
+  }}
+  footerLinks={[
+    { href: "obsidian.html", label: c.footer.obsidian },
+    { href: "claude-code.html", label: c.footer.claude_code },
+  ]}
+>
+
+<section class="hero">
+  <div class="wrap">
+    <h1><Md text={hero.title} /></h1>
+    <p class="lead"><Md text={hero.lead} /></p>
+
+    <div class="stage" id="stage" data-view="chat" aria-label={stage.label} data-script={JSON.stringify(heroScript)}>
+      <div class="bar-head" aria-hidden="true">
+        <span class="tabs"><span class="tab" data-tab="chat">{stage.tab_chat}</span><span class="tab" data-tab="graph">{stage.tab_graph}</span></span>
+        <span class="meta" data-for="chat" id="chat-folder">~/2026-11</span>
+        <span class="meta" data-for="graph" id="graph-month">{stage.vault} 2026-11</span>
+      </div>
+      <div class="panes">
+        <div class="pane chat" data-pane="chat">
+          <div class="chat-log" id="chat-log" aria-hidden="true"></div>
+          <div class="chat-input" aria-hidden="true"><span id="chat-typed"></span><span class="caret"></span></div>
+        </div>
+        <div class="pane graph-wrap" data-pane="graph">
+          <svg class="graph" id="graph" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" data-copy-template>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+        {hero.copy_button}
+      </button>
+      <a class="btn" href="#setup">{hero.setup_button}</a>
+    </div>
+    <p class="install-note"><Md text={hero.install_note} /></p>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="cols">
+      <div class="head">
+        <h2><Md text={problem.title} /></h2>
+      </div>
+      <div>
+        <p class="lead" style="margin-top:0"><Md text={problem.lead} /></p>
+        <ol class="scenes">
+          {problem.scenes.map((s) => (
+            <li>
+              <p class="say"><Md text={s.say} /></p>
+              <p><Md text={s.text} /></p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+    <blockquote class="pull">
+      <p><Md text={problem.quote} /></p>
+      <cite>{problem.quote_by}</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="wrap">
+    <div class="cols">
+      <div class="head">
+        <h2><Md text={setup.title} /></h2>
+        <p class="lead"><Md text={setup.lead} /></p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="num">1</span>
+          <div>
+            <h3>{setup.step1.title}</h3>
+            <p><Md text={setup.step1.text} /></p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="num">2</span>
+          <div>
+            <h3>{setup.step2.title}</h3>
+            <p><Md text={setup.step2.text} /></p>
+            <div class="actions">
+              <a class="btn sm" href="CLAUDE.template.md" download="CLAUDE.md">{setup.step2.download_button}</a>
+              <button class="btn sm" data-copy-template>{setup.step2.copy_button}</button>
+            </div>
+          </div>
+        </li>
+        <li class="step">
+          <span class="num">3</span>
+          <div>
+            <h3>{setup.step3.title}</h3>
+            <p><Md text={setup.step3.text} /></p>
+            <div class="cmd"><code>{setup.step3.command}</code><button class="copy-mini" data-copy-text={setup.step3.command}>{setup.step3.copy_button}</button></div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="monthly">
+  <div class="wrap">
+    <div class="cols">
+      <div class="head">
+        <h2><Md text={monthly.title} /></h2>
+      </div>
+      <p class="lead" style="margin-top:0"><Md text={monthly.lead} /></p>
+    </div>
+
+    <div class="timeline" id="timeline" role="img" aria-label={monthly.timeline.label} data-timeline={JSON.stringify(timeline)}></div>
+    <div class="legend">
+      <span><i class="l-home"></i>{monthly.timeline.legend_home}</span>
+      <span><i></i>{monthly.timeline.legend_other}</span>
+      <span>{monthly.timeline.legend_note}</span>
+    </div>
+
+    <div class="benefits">
+      {monthly.benefits.map((b) => (
+        <div class="benefit">
+          <h3>{b.title}</h3>
+          <p><Md text={b.text} /></p>
+        </div>
+      ))}
+    </div>
+
+    <p class="howto"><Md text={monthly.howto} /></p>
+  </div>
+</section>
+
+<section id="claude-md">
+  <div class="wrap">
+    <div class="cols">
+      <div class="head">
+        <h2><Md text={claude_md.title} /></h2>
+      </div>
+      <p class="lead" style="margin-top:0"><Md text={claude_md.lead} /></p>
+    </div>
+    <div class="codebox">
+      <div class="codebox-head">
+        <span class="name">{claude_md.file_name}</span>
+        <div class="actions">
+          <button class="btn sm primary" data-copy-template>{claude_md.copy_button}</button>
+          <a class="btn sm" href="CLAUDE.template.md" download="CLAUDE.md">{claude_md.download_button}</a>
+        </div>
+      </div>
+      <pre id="template-view" data-error={claude_md.load_error}>{claude_md.loading}</pre>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="cols">
+      <div class="head">
+        <h2><Md text={faq.title} /></h2>
+      </div>
+      <div class="faq">
+        {faq.items.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <p><Md text={item.a} /></p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div slot="after-footer" class="toast" id="toast" role="status" aria-live="polite" data-copied-template={c.toast.copied_template} data-copied={c.toast.copied} data-load-failed={c.toast.load_failed}></div>
+</Base>
+
+<script>
+  import "../scripts/hero";
+  import "../scripts/main";
+</script>

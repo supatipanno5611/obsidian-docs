@@ -1,0 +1,9 @@
+---
+// 문구 파일의 **굵게**, `코드`, [링크](주소), 줄바꿈 표기를 HTML로 그려 넣는다.
+import { md } from "../lib/copy";
+
+interface Props {
+  text: string;
+}
+---
+<Fragment set:html={md(Astro.props.text)} />

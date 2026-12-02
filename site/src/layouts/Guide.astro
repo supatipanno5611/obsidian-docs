@@ -1,0 +1,31 @@
+---
+// 설치 안내 페이지(옵시디언 설치, 클로드 코드 설치) 공통 틀
+import Base from "./Base.astro";
+import { site } from "../lib/site";
+
+interface Props {
+  title: string;
+  description: string;
+  current: "obsidian" | "claude-code";
+}
+const { title, description, current } = Astro.props;
+const nav = site.install_nav;
+---
+<Base
+  title={title}
+  description={description}
+  mainClass="guide"
+  header={{
+    brandHref: "index.html",
+    navLabel: nav.label,
+    items: [
+      { href: "obsidian.html", label: nav.obsidian, current: current === "obsidian" },
+      { href: "claude-code.html", label: nav.claude_code, current: current === "claude-code" },
+    ],
+  }}
+  footerLinks={[{ href: "index.html", label: site.footer.home_link }]}
+>
+  <div class="wrap narrow">
+    <slot />
+  </div>
+</Base>

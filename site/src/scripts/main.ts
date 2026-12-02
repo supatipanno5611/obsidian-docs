@@ -1,27 +1,22 @@
+// 첫 페이지: 머리글 그림자, 달별 주제 표, CLAUDE.md 미리보기·복사.
+import type { TimelineData } from "../lib/types";
+
 (() => {
-  const header = document.getElementById("top");
+  const header = document.getElementById("top")!;
   const onScroll = () => header.classList.toggle("scrolled", scrollY > 8);
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
   const tl = document.getElementById("timeline");
   if (tl) {
-    const months = ["2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"];
-    const topics = [
-      { name: "투자", in: [1, 1, 1, 1, 1, 1], home: true },
-      { name: "AI", in: [0, 0, 1, 1, 1, 1], home: true },
-      { name: "영어", in: [1, 0, 0, 1, 0, 1] },
-      { name: "러닝", in: [1, 1, 0, 0, 0, 0] },
-      { name: "요리", in: [0, 0, 1, 0, 0, 0] },
-      { name: "심리학", in: [0, 0, 0, 0, 1, 0] }
-    ];
-    tl.style.setProperty("--months", months.length);
-    const add = (cls, text, col, row, span) => {
+    const { months, topics } = JSON.parse(tl.dataset.timeline ?? "{}") as TimelineData;
+    tl.style.setProperty("--months", String(months.length));
+    const add = (cls: string, text: string, col: number, row: number, span?: number) => {
       const el = document.createElement("div");
       el.className = cls;
       if (text) el.textContent = text;
-      el.style.gridColumn = span ? `${col} / span ${span}` : col;
-      el.style.gridRow = row;
+      el.style.gridColumn = span ? `${col} / span ${span}` : String(col);
+      el.style.gridRow = String(row);
       tl.appendChild(el);
     };
     add("", "", 1, 1);
@@ -39,15 +34,16 @@
     });
   }
 
-  const toast = document.getElementById("toast");
-  let timer;
-  const say = (msg) => {
-    toast.textContent = msg;
+  const toast = document.getElementById("toast")!;
+  const msg = toast.dataset as { copiedTemplate: string; copied: string; loadFailed: string };
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const say = (text: string) => {
+    toast.textContent = text;
     toast.classList.add("show");
     clearTimeout(timer);
     timer = setTimeout(() => toast.classList.remove("show"), 1800);
   };
-  const copy = async (text, msg) => {
+  const copy = async (text: string, done: string) => {
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -58,23 +54,23 @@
       document.execCommand("copy");
       ta.remove();
     }
-    say(msg);
+    say(done);
   };
 
   const view = document.getElementById("template-view");
   const templateReady = fetch("CLAUDE.template.md")
-    .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text(); })
     .then((text) => { if (view) view.textContent = text; return text; })
-    .catch(() => { if (view) view.textContent = "파일을 불러오지 못했어요. 새로고침해 보세요."; return null; });
+    .catch(() => { if (view) view.textContent = view.dataset.error ?? ""; return null; });
 
-  document.querySelectorAll("[data-copy-template]").forEach((btn) =>
+  document.querySelectorAll<HTMLElement>("[data-copy-template]").forEach((btn) =>
     btn.addEventListener("click", async () => {
       const text = await templateReady;
-      if (text) copy(text, "CLAUDE.md를 복사했어요");
-      else say("파일을 불러오지 못했어요");
+      if (text) copy(text, msg.copiedTemplate);
+      else say(msg.loadFailed);
     })
   );
-  document.querySelectorAll("[data-copy-text]").forEach((btn) =>
-    btn.addEventListener("click", () => copy(btn.dataset.copyText, "복사했어요"))
+  document.querySelectorAll<HTMLElement>("[data-copy-text]").forEach((btn) =>
+    btn.addEventListener("click", () => copy(btn.dataset.copyText ?? "", msg.copied))
   );
 })();

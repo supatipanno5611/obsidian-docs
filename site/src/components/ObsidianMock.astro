@@ -1,0 +1,76 @@
+---
+// 옵시디언 앱 화면 모형(보관함 만들기 → 열린 보관함). 글자는 실제 앱 화면을 흉내 낸 것이다.
+// 단계별로 바뀌는 부분은 src/scripts/walk-obsidian.ts 가 채운다.
+---
+<div class="obs" id="app" data-step="0" aria-hidden="true">
+  <div class="obs-bar">
+    <svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>
+  </div>
+
+  <!-- 보관함 고르기 / 만들기 화면 -->
+  <div class="obs-start">
+    <div class="obs-logo">
+      <svg viewBox="0 0 40 52" class="gem"><path d="M22 2l11 9 4 17-8 21-17 1L3 33l6-17z"/><path class="f" d="M9 16l13-14 11 9-7 20z"/><path class="d" d="M3 33l6-17 17 15-14 19z"/></svg>
+      <b>Obsidian</b>
+      <span>버전 1.16.0</span>
+    </div>
+
+    <div class="obs-home">
+      <div class="card">
+        <div class="row">
+          <div><h5>새 보관함 생성</h5><p>폴더 안에 새 Obsidian 보관함을 만듭니다.</p></div>
+          <span class="b accent" data-hot="0">생성</span>
+        </div>
+        <div class="row">
+          <div><h5>보관함 폴더 열기</h5><p>마크다운 파일의 폴더를 선택합니다.</p></div>
+          <span class="b">열기</span>
+        </div>
+        <div class="row">
+          <div><h5>Obsidian Sync 보관함 열기</h5><p>기존에 사용하는 원격 보관함과 함께 보관함 동기화를 설정합니다.</p></div>
+          <span class="b">설정</span>
+        </div>
+        <div class="row lang"><span class="q">?</span><span class="sel">한국어</span></div>
+      </div>
+    </div>
+
+    <div class="obs-create">
+      <div class="back">‹&nbsp;&nbsp;로컬 보관함 생성</div>
+      <div class="card">
+        <div class="row">
+          <h5>보관함 이름</h5>
+          <span class="inp" id="f-name" data-hot="1"><span id="f-name-t">보관함 이름</span></span>
+        </div>
+        <div class="row">
+          <div><h5>위치</h5><p class="path" id="f-path"></p></div>
+          <span class="b" data-hot="2">탐색</span>
+        </div>
+      </div>
+      <div class="seg"><span class="on">기본 설정</span><span>기존 보관함의 설정</span></div>
+      <p class="hint">플러그인이나 테마 없이 기본 설정으로 시작합니다.</p>
+      <div class="go"><span class="b accent" id="f-go" data-hot="3">보관함 만들기</span></div>
+    </div>
+  </div>
+
+  <!-- 만든 뒤 열린 보관함 -->
+  <div class="obs-vault">
+    <div class="ribbon">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="10" cy="18" r="2"/><path d="M8 7l8 1M7 8l2 8M12 17l5-7"/></svg>
+      <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+    </div>
+    <div class="files">
+      <div class="tools"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M12 11v6M9 14h6"/></svg><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
+      <p class="empty">아직 노트가 없어요</p>
+      <div class="vname">2026-12 <svg viewBox="0 0 24 24"><path d="M8 10l4-4 4 4M8 14l4 4 4-4"/></svg></div>
+    </div>
+    <div class="tab-main">
+      <div class="tabhead"><span>새 탭</span></div>
+      <div class="newtab">
+        <span>새 노트 만들기 (Ctrl + N)</span>
+        <span>파일로 이동 (Ctrl + O)</span>
+        <span>닫기</span>
+      </div>
+    </div>
+  </div>
+</div>
