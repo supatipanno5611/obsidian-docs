@@ -30,15 +30,20 @@
     <h1>배운 건 말만 하세요.<br>기록은 AI가 합니다.</h1>
     <p class="lead">영상, 책, 대화에서 배운 것을 채팅으로 설명하면 AI가 옵시디언에 노트를 만들고, 날짜를 달고, 주제끼리 이어 둡니다.</p>
 
-    <div class="stage" id="stage" aria-label="채팅으로 배운 것을 말하면 AI가 그래프에 노드를 추가하고 연결하는 장면. 다음 달 새 보관소에서도 같은 주제가 다시 나타난다.">
-      <div class="chat">
-        <div class="bar-head"><span>채팅</span><span id="chat-folder">~/2026-11</span></div>
-        <div class="chat-log" id="chat-log" aria-hidden="true"></div>
-        <div class="chat-input" aria-hidden="true"><span id="chat-typed"></span><span class="caret"></span></div>
+    <div class="stage" id="stage" data-view="chat" aria-label="채팅으로 배운 것을 말하면 AI가 그래프에 노드를 추가하고 연결하는 장면. 다음 달 새 보관소에서도 같은 주제가 다시 나타난다.">
+      <div class="bar-head" aria-hidden="true">
+        <span class="tabs"><span class="tab" data-tab="chat">채팅</span><span class="tab" data-tab="graph">그래프 뷰</span></span>
+        <span class="meta" data-for="chat" id="chat-folder">~/2026-11</span>
+        <span class="meta" data-for="graph" id="graph-month">보관소 2026-11</span>
       </div>
-      <div class="graph-wrap">
-        <div class="bar-head"><span>그래프 뷰</span><span id="graph-month">보관소 2026-11</span></div>
-        <svg class="graph" id="graph" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+      <div class="panes">
+        <div class="pane chat" data-pane="chat">
+          <div class="chat-log" id="chat-log" aria-hidden="true"></div>
+          <div class="chat-input" aria-hidden="true"><span id="chat-typed"></span><span class="caret"></span></div>
+        </div>
+        <div class="pane graph-wrap" data-pane="graph">
+          <svg class="graph" id="graph" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+        </div>
       </div>
     </div>
 
@@ -99,8 +104,8 @@
         <li class="step">
           <span class="num">1</span>
           <div>
-            <h3>이번 달 이름으로 폴더를 만든다</h3>
-            <p>예: <code>2026-12</code>. 옵시디언에서 <strong>Open folder as vault</strong>(폴더를 보관소로 열기)를 눌러 이 폴더를 고릅니다.</p>
+            <h3>이번 달 이름으로 보관함을 만든다</h3>
+            <p>옵시디언에서 <strong>새 보관함 생성</strong>을 누르고 이름을 <code>2026-12</code>처럼 적습니다. 같은 이름의 폴더가 함께 생깁니다.</p>
           </div>
         </li>
         <li class="step">

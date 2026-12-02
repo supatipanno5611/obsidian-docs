@@ -100,12 +100,20 @@
   };
   const unfade = (...nodes) => nodes.forEach((n) => n.classList.remove("fade-out"));
 
+  // One window, two views: switch between the chat and the graph.
+  const show = async (view) => {
+    if (stage.dataset.view === view) return;
+    stage.dataset.view = view;
+    await wait(450);
+  };
+
   async function run() {
     svg.textContent = "";
     log.textContent = "";
     typed.textContent = "";
     folder.textContent = "~/2026-11";
     monthLabel.textContent = "보관소 2026-11";
+    stage.dataset.view = "chat";
     unfade(svg, log);
 
     // 2026-11
@@ -114,7 +122,8 @@
 
     await say("72의 법칙 배웠어. 72를 수익률로 나누면 돈이 두 배 되는 햇수래.");
     let t = think();
-    await wait(900);
+    await wait(700);
+    await show("graph");
     addNode(m1, "inv", 190, 190, "투자", true);
     await wait(350);
     addNode(m1, "r72", 90, 105, "72의 법칙");
@@ -123,12 +132,15 @@
     addNode(m1, "time", 110, 295, "복리는 기간이 세다");
     addEdge(m1, "inv", "time");
     addEdge(m1, "r72", "time");
+    await wait(1100);
+    await show("chat");
     reply(t, "노트 2개를 만들고 투자 허브에 묶었어요.");
-    await wait(1500);
+    await wait(1400);
 
     await say("에이전트는 도구 호출을 반복문으로 돌리는 구조래.");
     t = think();
-    await wait(900);
+    await wait(700);
+    await show("graph");
     addNode(m1, "ai", 420, 170, "AI", true);
     await wait(350);
     addNode(m1, "tool", 525, 95, "도구 호출");
@@ -137,22 +149,25 @@
     addNode(m1, "loop", 520, 280, "에이전트 반복문");
     addEdge(m1, "ai", "loop");
     addEdge(m1, "tool", "loop");
+    await wait(1100);
+    await show("chat");
     reply(t, "새 주제라 AI 허브를 만들었어요.");
-    await wait(1500);
+    await wait(1400);
 
     await say("수수료 1%가 30년이면 수익의 4분의 1을 먹는대.");
     t = think();
-    await wait(900);
+    await wait(700);
+    await show("graph");
     addNode(m1, "fee", 300, 300, "수수료 1%의 무게");
     addEdge(m1, "inv", "fee");
+    await wait(1100);
+    await show("chat");
     reply(t, "투자 허브에 한 줄 더했어요.");
-    await wait(2200);
+    await wait(1800);
 
-    // month change: archive 2026-11
-    await fade(log);
-    log.textContent = "";
-    unfade(log);
-    folder.textContent = "~/2026-12";
+    // month change: archive 2026-11 (graph view)
+    await show("graph");
+    await wait(500);
     monthLabel.textContent = "보관소 2026-12";
     m1.querySelectorAll("text").forEach((n) => anim(n, [{ opacity: 1 }, { opacity: 0 }], { duration: 400 }));
     m1.style.transformBox = "view-box";
@@ -167,11 +182,16 @@
     anim(fl, [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 300 });
     await wait(1200);
 
-    // 2026-12
+    // 2026-12: new folder, empty chat
     const m2 = layer();
+    log.textContent = "";
+    folder.textContent = "~/2026-12";
+    await show("chat");
+    await wait(500);
     await say("이번 달엔 ETF 공부를 시작했어. 여러 종목을 한 바구니에 담은 상품이래.");
     t = think();
-    await wait(900);
+    await wait(700);
+    await show("graph");
     addNode(m2, "inv2", 330, 180, "투자", true);
     ring(m2, 330, 180);
     await wait(450);
@@ -179,8 +199,12 @@
     addEdge(m2, "inv2", "etf");
     const link = el("line", { class: "edge", x1: 62, y1: 338, x2: 330, y2: 180, "stroke-dasharray": "3 5" }, m2.edges);
     anim(link, [{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 200 });
+    await wait(1600);
+    await show("chat");
     reply(t, "지난달에도 나온 주제예요. 투자가 본진이네요.");
-    await wait(500);
+    await wait(1800);
+    await show("graph");
+    await wait(300);
     const note = el("text", { class: "note-text", x: 330, y: 250, "text-anchor": "middle" }, m2.nodes);
     note.textContent = "두 달 연속";
     anim(note, [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "translateY(0px)" }], { duration: 500 });
