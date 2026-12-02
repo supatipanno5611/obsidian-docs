@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클로드 코드 설치 — AI가 적는 옵시디언</title>
+<meta name="description" content="클로드 코드를 설치하고 보관소 폴더에서 처음 실행하는 방법.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">AI가 적는 <span>옵시디언</span></a>
+    <nav class="nav" aria-label="설치 안내">
+      <a href="obsidian.html">옵시디언 설치</a>
+      <a href="claude-code.html" aria-current="page">클로드 코드 설치</a>
+    </nav>
+  </div>
+</header>
+
+<main class="guide">
+  <div class="wrap narrow">
+    <a class="back" href="index.html#setup">← 세팅으로 돌아가기</a>
+    <h1>클로드 코드 설치</h1>
+    <p class="lead">클로드 코드는 폴더 안의 파일을 직접 읽고 쓰는 Claude입니다. 보관소 폴더에서 실행하면 CLAUDE.md를 읽고 노트를 대신 적어 줍니다.</p>
+
+    <div class="note">Claude 유료 플랜(Pro, Max, Team, Enterprise)이나 Console 계정이 필요합니다. 무료 플랜에는 클로드 코드가 포함되지 않아요.</div>
+
+    <h2>터미널이 낯설다면: 데스크톱 앱</h2>
+    <p class="muted"><a href="https://claude.com/download" target="_blank" rel="noopener">Claude 데스크톱 앱</a>을 설치하고 로그인한 뒤 <strong>Code</strong> 탭에서 보관소 폴더를 고르면 됩니다. 아래 터미널 설치는 건너뛰어도 돼요.</p>
+
+    <h2>터미널로 설치하기</h2>
+    <ol class="steps">
+      <li class="step">
+        <span class="num">1</span>
+        <div>
+          <h3>설치 명령 실행</h3>
+          <p><strong>Windows</strong> — PowerShell을 열고 실행합니다.</p>
+          <div class="cmd"><code>irm https://claude.ai/install.ps1 | iex</code><button class="copy-mini" data-copy-text="irm https://claude.ai/install.ps1 | iex">복사</button></div>
+          <p style="margin-top:18px"><strong>macOS · Linux</strong> — 터미널을 열고 실행합니다.</p>
+          <div class="cmd"><code>curl -fsSL https://claude.ai/install.sh | bash</code><button class="copy-mini" data-copy-text="curl -fsSL https://claude.ai/install.sh | bash">복사</button></div>
+          <p>내려받는 동안에는 진행 표시가 없으니 끝날 때까지 기다리세요.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num">2</span>
+        <div>
+          <h3>설치 확인</h3>
+          <p>터미널을 새로 열고 아래를 실행해 버전 번호가 나오면 성공입니다.</p>
+          <div class="cmd"><code>claude --version</code><button class="copy-mini" data-copy-text="claude --version">복사</button></div>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num">3</span>
+        <div>
+          <h3>보관소 폴더에서 실행하고 로그인</h3>
+          <p>보관소 폴더로 이동해 <code>claude</code>를 실행합니다. 처음에는 브라우저가 열리며 로그인을 안내합니다.</p>
+          <div class="cmd"><code>cd 2026-12
+claude</code><button class="copy-mini" data-copy-text="cd 2026-12&#10;claude">복사</button></div>
+        </div>
+      </li>
+    </ol>
+
+    <p class="muted small" style="margin-top:28px">다른 설치 방법(Homebrew, WinGet, npm)과 시스템 요구 사항은 <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">공식 설치 문서</a>에 있습니다.</p>
+
+    <div class="note">설치가 끝났다면 <a href="index.html#setup">세팅</a>으로 돌아가 CLAUDE.md를 넣으세요.</div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>AI가 적는 옵시디언</span>
+    <span><a href="index.html">처음으로</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  const toast = document.getElementById("toast");
+  let timer;
+  document.querySelectorAll("[data-copy-text]").forEach((btn) =>
+    btn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(btn.dataset.copyText); } catch {}
+      toast.textContent = "복사했어요";
+      toast.classList.add("show");
+      clearTimeout(timer);
+      timer = setTimeout(() => toast.classList.remove("show"), 1800);
+    })
+  );
+})();
+</script>
+</body>
+</html>

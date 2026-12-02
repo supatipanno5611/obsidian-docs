@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI가 적는 옵시디언 — 배운 건 말만 하세요</title>
+<meta name="description" content="배운 것을 채팅으로 설명하면 AI가 옵시디언 노트로 정리하고 날짜를 남깁니다. CLAUDE.md 하나와 한 달짜리 보관소면 됩니다.">
+<meta property="og:title" content="AI가 적는 옵시디언">
+<meta property="og:description" content="배운 건 말만 하세요. 기록은 AI가 합니다.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#">AI가 적는 옵시디언</a>
+    <nav class="nav" aria-label="섹션">
+      <a class="opt" href="#problem">왜</a>
+      <a href="#setup">세팅</a>
+      <a href="#monthly">한 달 보관소</a>
+      <a href="#claude-md">CLAUDE.md</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>배운 건 말만 하세요.<br>기록은 AI가 합니다.</h1>
+    <p class="lead">영상, 책, 대화에서 배운 것을 채팅으로 설명하면 AI가 옵시디언에 노트를 만들고, 날짜를 달고, 주제끼리 이어 둡니다.</p>
+
+    <div class="stage" id="stage" aria-label="채팅으로 배운 것을 말하면 AI가 그래프에 노드를 추가하고 연결하는 장면. 다음 달 새 보관소에서도 같은 주제가 다시 나타난다.">
+      <div class="chat">
+        <div class="bar-head"><span>채팅</span><span id="chat-folder">~/2026-11</span></div>
+        <div class="chat-log" id="chat-log" aria-hidden="true"></div>
+        <div class="chat-input" aria-hidden="true"><span id="chat-typed"></span><span class="caret"></span></div>
+      </div>
+      <div class="graph-wrap">
+        <div class="bar-head"><span>그래프 뷰</span><span id="graph-month">보관소 2026-11</span></div>
+        <svg class="graph" id="graph" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" data-copy-template>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+        CLAUDE.md 복사
+      </button>
+      <a class="btn" href="#setup">세팅 순서 보기</a>
+    </div>
+    <p class="install-note">옵시디언과 클로드 코드가 설치돼 있다는 가정입니다. 아직이라면 <a href="obsidian.html">옵시디언 설치</a> · <a href="claude-code.html">클로드 코드 설치</a></p>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="cols">
+      <div class="head">
+        <h2>많이 배우는데,<br>남는 게 없다</h2>
+      </div>
+      <div>
+        <p class="lead" style="margin-top:0">관심사는 넓고 흡수도 빠른데, 기록은 늘 귀찮아서 미뤄 두는 사람을 위해 만들었습니다. 아래 장면 중 하나라도 익숙하다면 이 방식이 맞아요.</p>
+        <ol class="scenes">
+          <li>
+            <p class="say">"이거 어디서 봤더라?"</p>
+            <p>분명 아는 개념인데, 언제 어떤 영상에서 처음 알게 됐는지 떠오르지 않는다. 시청 기록을 한참 거슬러 올라간다.</p>
+          </li>
+          <li>
+            <p class="say">"작년에 뭐 공부했어?"</p>
+            <p>꽤 많이 본 것 같은데 대답할 근거가 없다. 머릿속엔 남았지만 순서가 사라졌다.</p>
+          </li>
+          <li>
+            <p class="say">세팅하다 지쳤다</p>
+            <p>옵시디언을 깔고 폴더 구조, 태그, 템플릿을 고민하다 끝났다. 정작 노트는 몇 개 없다.</p>
+          </li>
+          <li>
+            <p class="say">적는 게 보는 것보다 오래 걸린다</p>
+            <p>20분짜리 영상을 정리하는 데 30분이 든다. 그래서 다음 영상부터는 안 적는다.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <blockquote class="pull">
+      <p>"유튜브로 여러 주제를 공부했는데, 적어 두지 않아서 언제 이 지식을 알게 됐는지 추적하기 어려웠어요. 그래서 소화는 제가 하고, 소화했다는 기록만 AI에게 맡겼습니다."</p>
+      <cite>이 방식을 만든 사람</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="wrap">
+    <div class="cols">
+      <div class="head">
+        <h2>세팅은<br>세 단계</h2>
+        <p class="lead">플러그인도, 템플릿 고르기도 없습니다.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="num">1</span>
+          <div>
+            <h3>이번 달 이름으로 폴더를 만든다</h3>
+            <p>예: <code>2026-12</code>. 옵시디언에서 <strong>Open folder as vault</strong>(폴더를 보관소로 열기)를 눌러 이 폴더를 고릅니다.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="num">2</span>
+          <div>
+            <h3>CLAUDE.md를 폴더에 넣는다</h3>
+            <p>파일을 받아 폴더에 넣거나, 복사해서 폴더 안에 <code>CLAUDE.md</code>로 저장합니다. 고칠 곳은 없어요.</p>
+            <div class="actions">
+              <a class="btn sm" href="CLAUDE.template.md" download="CLAUDE.md">CLAUDE.md 받기</a>
+              <button class="btn sm" data-copy-template>내용 복사</button>
+            </div>
+          </div>
+        </li>
+        <li class="step">
+          <span class="num">3</span>
+          <div>
+            <h3>그 폴더에서 클로드를 열고 말한다</h3>
+            <p>터미널에서 폴더로 이동해 <code>claude</code>를 실행하거나, Claude 데스크톱 앱의 Code 탭에서 이 폴더를 고릅니다. 그다음엔 배운 걸 말하기만 하세요.</p>
+            <div class="cmd"><code>오늘 배운 거 설명할게. 위키에 정리해줘.</code><button class="copy-mini" data-copy-text="오늘 배운 거 설명할게. 위키에 정리해줘.">복사</button></div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="monthly">
+  <div class="wrap">
+    <div class="cols">
+      <div class="head">
+        <h2>매달,<br>새 보관소</h2>
+      </div>
+      <p class="lead" style="margin-top:0">달이 바뀌면 새 폴더를 만들고 CLAUDE.md만 옮겨 넣습니다. 지난 보관소는 닫아 둘 뿐 지우지 않아요. 이 습관 하나가 기록, 비용, 관리 문제를 한꺼번에 풀어 줍니다.</p>
+    </div>
+
+    <div class="timeline" id="timeline" role="img" aria-label="예시: 6개월 동안 보관소마다 나온 주제. 투자는 여섯 달 내내, AI는 최근 넉 달 연속 나와 본진으로 표시된다."></div>
+    <div class="legend">
+      <span><i class="l-home"></i>매달 이어지는 주제, 곧 본진</span>
+      <span><i></i>잠깐 들렀다 간 주제</span>
+      <span>예시</span>
+    </div>
+
+    <div class="benefits">
+      <div class="benefit">
+        <h3>배운 시점이 남는다</h3>
+        <p>지난 보관소는 손대지 않으니, <code>2026-09</code>를 열면 그 달에 배운 것이 날짜와 함께 그대로 있습니다.</p>
+      </div>
+      <div class="benefit">
+        <h3>토큰이 늘지 않는다</h3>
+        <p>AI는 이번 달 보관소만 봅니다. 1년 치 노트를 매번 뒤지지 않아요.</p>
+      </div>
+      <div class="benefit">
+        <h3>본진이 드러난다</h3>
+        <p>새 보관소에서도 또 이야기하게 되는 주제가 진짜 관심사입니다. 따로 분류하지 않아도 보여요.</p>
+      </div>
+      <div class="benefit">
+        <h3>관리 비용이 0이다</h3>
+        <p>구조가 꼬여도 고칠 필요가 없습니다. 다음 달이면 깨끗한 보관소에서 다시 시작하니까요.</p>
+      </div>
+    </div>
+
+    <p class="howto"><strong>매달 1일에 할 일</strong> — 새 폴더 <code>2027-01</code>을 만들고, 지난 폴더의 <code>CLAUDE.md</code>를 복사해 넣고, 옵시디언에서 새 보관소로 엽니다.</p>
+  </div>
+</section>
+
+<section id="claude-md">
+  <div class="wrap">
+    <div class="cols">
+      <div class="head">
+        <h2>AI에게 주는<br>정리 규칙</h2>
+      </div>
+      <p class="lead" style="margin-top:0">클로드 코드는 폴더에 있는 CLAUDE.md를 스스로 읽고 따릅니다. 노트를 잘게 쪼개고, 허브로 묶고, 사실과 추정을 나누고, 대화를 마칠 때 기록을 남기라는 내용이에요.</p>
+    </div>
+    <div class="codebox">
+      <div class="codebox-head">
+        <span class="name">CLAUDE.md</span>
+        <div class="actions">
+          <button class="btn sm primary" data-copy-template>복사</button>
+          <a class="btn sm" href="CLAUDE.template.md" download="CLAUDE.md">받기</a>
+        </div>
+      </div>
+      <pre id="template-view">불러오는 중…</pre>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="cols">
+      <div class="head">
+        <h2>자주 묻는 것</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>꼭 유튜브 영상이어야 하나요?</summary>
+          <p>아니요. 책, 강의, 팟캐스트, 누군가와 나눈 대화, 직접 해 본 경험 무엇이든 됩니다. 배운 걸 채팅으로 설명할 수만 있으면 돼요.</p>
+        </details>
+        <details>
+          <summary>지난달 노트가 필요하면요?</summary>
+          <p>옵시디언에서 지난 보관소를 열어 보면 됩니다. 이번 달에도 계속 쓸 노트라면 그 노트만 새 보관소로 복사해 오세요. 전부 옮기지 않는 게 핵심입니다.</p>
+        </details>
+        <details>
+          <summary>노트를 직접 고쳐도 되나요?</summary>
+          <p>물론입니다. 다만 고칠 일이 거의 없도록 만든 방식이라, 틀린 게 보이면 채팅으로 "이건 틀렸어"라고 말하는 쪽이 더 편할 거예요.</p>
+        </details>
+        <details>
+          <summary>비용이 드나요?</summary>
+          <p>옵시디언은 무료입니다. 클로드 코드는 Claude 유료 플랜(Pro 이상)이나 Console 계정이 있어야 쓸 수 있어요. 무료 플랜에는 포함되지 않습니다.</p>
+        </details>
+        <details>
+          <summary>다른 AI 도구에서도 되나요?</summary>
+          <p>이 페이지는 클로드 코드를 기준으로 썼습니다. 폴더 안의 규칙 파일을 읽는 다른 도구라면 같은 내용을 그 도구의 규칙 파일에 넣어 쓸 수 있을 거예요.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>AI가 적는 옵시디언</span>
+    <span><a href="obsidian.html">옵시디언 설치</a> · <a href="claude-code.html">클로드 코드 설치</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="hero.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
